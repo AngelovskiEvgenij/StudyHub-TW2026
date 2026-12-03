@@ -33,7 +33,7 @@ Studenții și cadrele didactice folosesc adesea materiale de verificare răspâ
 | **S1. Angelovski Evgenij** (persoană de contact) | evgenij.angelovski50@e-uvt.ro | Backend (API REST), autentificare și roluri, baza de date PostgreSQL, logica de business (generare teste, calcul scor, statistici), import/export CSV, securitate pe server, teste de API |
 | **S2. Ionescu George** | george.ionescu05@e-uvt.ro | Frontend (HTML/CSS/JS responsive, accesibilitate), grafice de progres (Chart.js), panou de administrare (interfață), testare UI |
 
-## 5. Funcționalități implementate (Etapa 3)
+## 5. Funcționalități implementate
 
 ### Backend (Student 1)
 | Funcționalitate | Endpoint-uri principale | Cerințe |
@@ -171,9 +171,9 @@ studyhub/
 | [docs/wireframes/](docs/wireframes/README.md) | Wireframe-uri și fluxuri de navigare |
 | [docs/implementation-plan.md](docs/implementation-plan.md) | Plan, versionare, responsabilități |
 
-## 10. Limitări cunoscute (Etapa 3)
+## 10. Limitări cunoscute
 
-- Testele fixe create de profesor (FR-10), cronometrul (FR-14) și statisticile pentru profesor (FR-19) au structura în baza de date, dar endpoint-urile vor fi implementate în Etapa 4.
+- Testele fixe create de profesor (FR-10), cronometrul (FR-14) și statisticile pentru profesor (FR-19) au structura în baza de date, dar endpoint-urile vor fi implementate în curănd.
 - Limitarea încercărilor de autentificare este păstrată în memoria serverului (se resetează la repornire).
 - Administratorul nu poate crea conturi direct din panou: utilizatorii se înregistrează singuri, iar administratorul le schimbă rolul.
 - Lista completă și rezultatele testelor: [docs/testing.md](docs/testing.md#5-limitări-și-probleme-identificate).
