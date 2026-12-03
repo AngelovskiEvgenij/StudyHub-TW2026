@@ -5,6 +5,8 @@
 Proiect realizat pentru disciplina *Tehnologii Web*, anul universitar 2026–2027.
 Direcția tematică: **P7 – Învățare și evaluare educațională**.
 
+> Stadiu curent: **Etapa 3 – Prototip funcțional**. Aplicația rulează complet: interfața web (HTML/CSS/JavaScript) comunică prin API-ul REST cu serverul Node.js, iar datele sunt salvate în PostgreSQL. Funcționalitățile sunt acoperite de 53 de teste de API și 16 teste de interfață în browser.
+
 ---
 
 ## 1. Problema abordată
@@ -30,10 +32,10 @@ Studenții și cadrele didactice folosesc adesea materiale de verificare răspâ
 
 | Membru | Contact | Responsabilități |
 |--------|---------|------------------|
-| **S1. Angelovski Evgenij** (persoană de contact) | evgenij.angelovski50@e-uvt.ro | Backend (API REST), autentificare și roluri, baza de date PostgreSQL, logica de business (generare teste, calcul scor, statistici), import/export CSV, securitate pe server, teste de API |
-| **S2. Ionescu George** | george.ionescu05@e-uvt.ro | Frontend (HTML/CSS/JS responsive, accesibilitate), grafice de progres (Chart.js), panou de administrare (interfață), testare UI |
+| **[Nume Prenume – Student 1]** (persoană de contact) | [email] | Backend (API REST), autentificare și roluri, baza de date PostgreSQL, logica de business (generare teste, calcul scor, statistici), import/export CSV, securitate pe server, teste de API |
+| **[Nume Prenume – Student 2]** | [email] | Frontend (HTML/CSS/JS responsive, accesibilitate), grafice de progres (Chart.js), panou de administrare (interfață), testare UI |
 
-## 5. Funcționalități implementate
+## 5. Funcționalități implementate (Etapa 3)
 
 ### Backend (Student 1)
 | Funcționalitate | Endpoint-uri principale | Cerințe |
@@ -123,7 +125,7 @@ Interfața este **responsive** (de la 360 px; tabelele devin carduri pe telefon,
 
 **Teste automate** (rulează pe baza `studyhub_test`, nu ating datele de dezvoltare):
 ```bash
-npm test                         # 52 de teste ale API-ului
+npm test                         # 53 de teste ale API-ului
 npx playwright install chromium  # o singură dată, descarcă browserul pentru testele de interfață
 npm run test:e2e                 # 16 teste ale interfeței într-un browser real
 ```
@@ -171,9 +173,9 @@ studyhub/
 | [docs/wireframes/](docs/wireframes/README.md) | Wireframe-uri și fluxuri de navigare |
 | [docs/implementation-plan.md](docs/implementation-plan.md) | Plan, versionare, responsabilități |
 
-## 10. Limitări cunoscute
+## 10. Limitări cunoscute (Etapa 3)
 
-- Testele fixe create de profesor (FR-10), cronometrul (FR-14) și statisticile pentru profesor (FR-19) au structura în baza de date, dar endpoint-urile vor fi implementate în curănd.
+- Testele fixe create de profesor (FR-10), cronometrul (FR-14) și statisticile pentru profesor (FR-19) au structura în baza de date, dar endpoint-urile vor fi implementate în Etapa 4.
 - Limitarea încercărilor de autentificare este păstrată în memoria serverului (se resetează la repornire).
 - Administratorul nu poate crea conturi direct din panou: utilizatorii se înregistrează singuri, iar administratorul le schimbă rolul.
 - Lista completă și rezultatele testelor: [docs/testing.md](docs/testing.md#5-limitări-și-probleme-identificate).

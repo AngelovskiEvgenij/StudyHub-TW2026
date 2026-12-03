@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import / export CSV – StudyHub</title>
+<meta name="description" content="StudyHub – bănci de întrebări, teste și analiză de progres">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/import.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<header class="site-header" id="site-header">
+  <div class="header-inner"><span class="brand">StudyHub</span></div>
+</header>
+<main id="main" tabindex="-1">
+<div class="page-head">
+  <h1>Import / export CSV</h1>
+  <a class="btn btn-secondary" id="bank-link" href="/intrebari.html">Înapoi la bancă</a>
+</div>
+<div id="csv-page">
+  <div class="field narrow">
+    <label for="subject">Materia</label>
+    <select id="subject"></select>
+  </div>
+  <div class="grid grid-2">
+    <section class="card" aria-labelledby="import-title">
+      <h2 id="import-title">Importă întrebări</h2>
+      <div class="alert" id="form-alert" tabindex="-1"></div>
+      <form id="import-form" novalidate>
+        <div class="field">
+          <label for="file">Fișier CSV</label>
+          <input type="file" id="file" name="file" accept=".csv,text/csv" aria-describedby="file-hint" required>
+          <span class="hint" id="file-hint">UTF-8, maximum 2 MB. Rândurile invalide nu opresc importul: apar în raport cu numărul rândului.</span>
+        </div>
+        <button type="submit" class="btn">Importă</button>
+      </form>
+    </section>
+    <section class="card" aria-labelledby="export-title">
+      <h2 id="export-title">Exportă și model</h2>
+      <p>Exportul conține toate întrebările active ale materiei și poate fi reimportat.</p>
+      <p><a class="btn btn-secondary" id="export-link" href="#" download>Descarcă întrebările (CSV)</a></p>
+      <p class="small">Coloane: <code>chapter, text, difficulty, option_1 … option_6, correct, explanation</code>.
+        <code>correct</code> este numărul variantei corecte.</p>
+      <p><a id="template-link" href="#" download="model-studyhub.csv">Descarcă un fișier model</a></p>
+    </section>
+  </div>
+  <div id="report"></div>
+</div>
+</main>
+<footer class="site-footer">StudyHub · proiect Tehnologii Web 2026–2027</footer>
+</body>
+</html>

@@ -181,9 +181,70 @@ Persistența se poate verifica și direct: `psql -d studyhub -c "SELECT id, corr
 | L4 | Selecția aleatorie folosește `ORDER BY random()`. | lent la zeci de mii de întrebări per materie | suficient pentru dimensiunea proiectului |
 | L5 | Datele calendaristice sunt returnate în UTC (ISO 8601). | o rezolvare făcută după miezul nopții în România apare cu data zilei anterioare dacă interfața nu convertește | frontend-ul afișează datele în ora locală |
 | L6 | Testele fixe create de profesor (FR-10), cronometrul (FR-14) și statisticile pentru profesor (FR-19) nu au încă endpoint-uri. | funcționalități neincluse în prototip | Etapa 4 |
-| L7 | Testele acoperă API-ul, nu și interfața. | – | vezi secțiunea 6 |
+| L7 | La 360 px, pagina de import avea scroll orizontal (inputul de fișier împingea cardul din grilă). | afișare greșită pe telefon | **rezolvat**, detectat de testul E-15 (vezi §6.4) |
+| L8 | Administratorul nu poate crea conturi direct din panou. | utilizatorii se înregistrează singuri, apoi adminul le schimbă rolul | Etapa 4: formular de creare cont |
+| L9 | Testele de interfață necesită descărcarea browserului Chromium (`npx playwright install chromium`, ~150 MB). | pas suplimentar la prima rulare | documentat în README |
 
 ## 6. Testarea interfeței (Student 2)
 
-_[Secțiune completată de Student 2.]_
+### 6.1 Strategie
+| Nivel | Instrument | Ce verifică |
+|-------|-----------|-------------|
+| End-to-end în browser | **Playwright** (Chromium real) rulat din Jest | utilizatorul completează formulare și apasă butoane; se verifică ce apare pe ecran **și** ce s-a salvat în PostgreSQL |
+| Accesibilitate automată | Playwright | fiecare câmp are etichetă, un singur `h1`, `lang="ro"`, navigare cu tastatura |
+| Responsive automat | Playwright la 360 px | nicio pagină nu are scroll orizontal; meniul mobil funcționează |
+| Verificare vizuală | `scripts/screenshots.js` | capturi la 1280 px și 375 px, în [docs/screenshots](screenshots/) |
 
+Testele pornesc aplicația pe un port liber, folosesc aceeași bază de test separată (`studyhub_test`) și o recreează înainte de rulare.
+
+```bash
+npx playwright install chromium   # o singură dată
+npm run test:e2e
+```
+
+### 6.2 Scenarii și rezultate – `tests/e2e/ui.test.js`
+Rezultat: **16 teste, 16 trecute, 0 eșuate** (~23 s). Suita a fost rulată de două ori consecutiv cu același rezultat.
+
+| ID | Scenariu (ce face utilizatorul în browser) | Rezultat așteptat | Rezultat |
+|----|---------------------------------------------|-------------------|----------|
+| E-1 | **Flux complet (UC-02, UC-03):** student se autentifică → *Test nou* → bifează „SQL – JOIN-uri”, 3 întrebări → răspunde și navighează cu „Următoarea” → *Trimite* → *Progresul meu* | rezultat cu 3 carduri de feedback; scorul afișat = `correct_count` din `attempts`; istoricul are 4 teste | ✅ |
+| E-2 | trimite testul fără să răspundă | dialog de confirmare „2 întrebări fără răspuns”; rezultatul le marchează „✘ Fără răspuns” | ✅ |
+| E-3 | deschide un test nou | răspunsul serverului folosit de pagină nu conține `isCorrect`, `correctOptionId`, `explanation`; pagina nu afișează răspunsul corect | ✅ |
+| E-4 | deschide `test-nou.html` fără sesiune | redirecționare la autentificare, apoi înapoi la pagina cerută | ✅ |
+| E-5 | student deschide `admin.html` | redirecționat la `progres.html` | ✅ |
+| E-6 | înregistrare cu email și parolă invalide | erori sub câmpuri, `aria-invalid="true"` | ✅ |
+| E-7 | parolă greșită | mesaj „Email sau parolă incorecte”, rămâne pe pagină | ✅ |
+| E-8 | **UC-01:** profesor trimite o întrebare cu text prea scurt, corectează, adaugă o a treia variantă, salvează | eroare lângă câmp; după salvare, notificare „salvată”, întrebarea apare la căutare; varianta corectă e cea marcată în baza de date | ✅ |
+| E-9 | în bancă există textul `<img src=x onerror=...>` | textul apare ca text; niciun `<img>` în tabel; scriptul nu rulează (XSS) | ✅ |
+| E-10 | **UC-04:** profesor importă fișierul de probă din interfață | raport „17 importate · 1 omise · 2 respinse”, cu rândurile 7 și 15 și motivele lor | ✅ |
+| E-11 | încearcă să importe `note.txt` | eroare „doar fișiere .csv” afișată în browser, **fără** cerere către server | ✅ |
+| E-12 | **UC-05:** admin debifează „activ” pentru `student2` și salvează | eticheta devine „dezactivat”; `student2` primește „Cont dezactivat” la autentificare | ✅ |
+| E-13 | admin folosește săgeata dreapta pe tab-uri | tab-ul „Materii” se selectează și se încarcă | ✅ |
+| E-14 | parcurge toate paginile cu fiecare rol | toate câmpurile au etichetă; exact un `h1`; `lang="ro"` | ✅ |
+| E-15 | parcurge toate paginile la 360 px | lățimea documentului ≤ 360 px; butonul „Meniu” deschide meniul (`aria-expanded="true"`) | ✅ |
+| E-16 | rezolvă o întrebare doar cu tastatura (Space, săgeți) | varianta se selectează; întrebarea apare ca „cu răspuns” | ✅ |
+
+### 6.3 Verificarea testelor
+Pentru a confirma că testul de securitate E-9 detectează o problemă reală, funcția `h()` din `ui.js` a fost modificată temporar să insereze textul ca HTML (`insertAdjacentHTML`). Testul a eșuat (3 elemente `<img>` injectate în pagină), iar după restaurarea codului a trecut din nou.
+
+### 6.4 Probleme găsite și corectate în timpul testării
+| Problemă | Cum a fost găsită | Corecție |
+|----------|-------------------|----------|
+| Pe desktop apărea butonul „Meniu” (destinat doar telefonului) și antetul se rupea pe două rânduri | verificare vizuală a capturilor | specificitate CSS corectată (`.site-header .menu-toggle`), meniul și contul pe același rând |
+| Pagina de import avea 394 px lățime pe un ecran de 360 px | testul E-15 | `min-width: 0` pentru elementele grilei, inputul de fișier pe 100% |
+| Pe mobil, scorul „80%” și „(8/10)” apăreau despărțite în istoric | verificare vizuală | conținutul celulei grupat într-un singur element |
+| Panoul de administrare dădea eroare JavaScript la încărcare (variabilă folosită înainte de inițializare) | erori de consolă capturate de Playwright | inițializarea tab-urilor mutată la finalul modulului |
+| Titlurile care primesc focus din cod (pentru cititoarele de ecran) afișau chenarul de focus | verificare vizuală | chenarul eliminat doar pentru elementele cu `tabindex="-1"` |
+
+### 6.5 Accesibilitate și responsive – măsuri verificate
+- **Etichete:** fiecare `input`, `select`, `textarea` are `<label>` sau `aria-label` (E-14); indicațiile sunt legate cu `aria-describedby`.
+- **Erori:** apar lângă câmp, câmpul primește `aria-invalid`, rezumatul are `role="alert"`, focusul se mută pe primul câmp greșit (E-6, E-8).
+- **Tastatură:** link „Sari la conținut”, focus vizibil, tab-uri cu săgeți (E-13), test rezolvabil doar cu tastatura (E-16).
+- **Nu doar culoare:** răspunsurile corecte / greșite au simbolurile ✔ / ✘ și textul „răspunsul tău” / „răspuns corect”; capitolele slabe au textul „de recapitulat”.
+- **Grafic:** canvasul are `role="img"` și o descriere cu toate valorile, plus un tabel cu datele graficului.
+- **Responsive:** testat automat la 360 px (E-15) și vizual la 375 px și 1280 px ([capturi](screenshots/)); tabelele devin carduri pe telefon.
+
+### 6.6 Limitări ale testării interfeței
+- Testele rulează doar în Chromium; Firefox și Safari au fost lăsate pentru Etapa 4.
+- Contrastul culorilor a fost ales după recomandările WCAG AA, dar nu a fost măsurat automat (de ex. cu Lighthouse sau axe).
+- Nu s-a testat cu un cititor de ecran real (NVDA / VoiceOver).

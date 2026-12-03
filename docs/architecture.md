@@ -59,9 +59,39 @@ flowchart LR
 
 ### 2.2 Frontend (responsabil: Student 2)
 
-_[Secțiune completată de Student 2.]_
+Interfața este un set de **pagini HTML statice** servite de Express din `public/`, fără framework și fără pas de build. Fiecare pagină încarcă un singur modul ES (`js/pages/<pagină>.js`), care își construiește conținutul pe baza datelor primite de la API.
 
-Contractul pe care frontend-ul îl folosește este descris în [data-model.md – API](data-model.md#5-api-rest-implementat).
+| Componentă | Fișiere | Rol | Stadiu |
+|------------|---------|-----|--------|
+| Pagini | `public/*.html` | structura semantică a fiecărui ecran (antet, `main`, formulare cu etichete, regiuni `aria-live`) | ✅ |
+| Stiluri | `public/css/style.css` | variabile CSS, layout mobile-first, tabele care devin carduri sub 720 px, focus vizibil, `prefers-reduced-motion` | ✅ |
+| Client API | `public/js/api.js` | **singurul loc** din care se apelează serverul: `fetch('/api/...')` cu cookie de sesiune, JSON sau `FormData`, transformă răspunsurile de eroare în `ApiError {status, message, details}`; la `401` redirecționează la autentificare cu `?next=` (doar căi interne) | ✅ |
+| Antet și acces | `public/js/layout.js` | `initPage(roles)`: verifică sesiunea (`GET /api/auth/me`), trimite utilizatorul pe pagina rolului său dacă nu are acces, construiește meniul în funcție de rol, butonul „Meniu” pe mobil, deconectare | ✅ |
+| Utilitare UI | `public/js/ui.js` | `h()` – construiește elemente DOM doar cu `textContent` (fără `innerHTML`); `showFormErrors()` – pune `details[]` lângă câmpuri cu `aria-invalid` și `aria-describedby`; notificări; formatarea datelor în ora locală; paginare | ✅ |
+| Logica paginilor | `public/js/pages/*.js` | câte un modul per pagină (vezi tabelul de mai jos) | ✅ |
+| Grafice | ruta `/vendor/chart.umd.js` din `src/app.js` | Chart.js este servit local de Express la `/vendor/chart.umd.js` (fără CDN, deci funcționează offline și respectă politica CSP `script-src 'self'`) | ✅ |
+
+| Pagină | Modul | Roluri | Funcționalitate |
+|--------|-------|--------|-----------------|
+| `login.html` | `login.js` | public | autentificare / înregistrare, validare în browser |
+| `progres.html` | `progres.js` | student | grafic, reușită pe capitole, statistici, istoric (UC-03) |
+| `test-nou.html` | `test-nou.js` | student | generare test (UC-02) |
+| `test.html` | `test.js` | student | rezolvare și rezultat cu feedback (UC-02) |
+| `intrebari.html` | `intrebari.js` | profesor, admin | bancă cu filtre, paginare, capitole (UC-01) |
+| `intrebare.html` | `intrebare.js` | profesor, admin | formular întrebare (UC-01) |
+| `import.html` | `import.js` | profesor, admin | import / export CSV (UC-04) |
+| `admin.html` | `admin.js` | admin | utilizatori, materii, jurnal importuri (UC-05) |
+| `cont.html` | `cont.js` | toți | schimbare parolă |
+
+**Reguli de comunicare cu backend-ul** (respectate de toate paginile):
+- cererile pleacă doar prin `api()`, cu `credentials: 'same-origin'`; corpul este JSON, cu excepția importului CSV (`FormData`);
+- o eroare `400` cu `details[]` este afișată lângă câmpul cu `name` egal cu `details[].field`; erorile fără câmp apar în rezumatul formularului (`role="alert"`);
+- `401` → pagina de autentificare, apoi revenire la pagina cerută; `403` / `404` / `409` → mesajul serverului, fără a pierde ce a completat utilizatorul;
+- verificarea rolului din `layout.js` este doar pentru navigare; **drepturile reale le verifică serverul** la fiecare cerere;
+- butoanele se dezactivează cât timp cererea rulează (fără trimiteri duble);
+- validarea din browser (câmpuri obligatorii, email, lungimea parolei, fișier `.csv` sub 2 MB) dă un răspuns rapid, dar serverul validează oricum aceleași reguli.
+
+**Starea în browser:** nu se păstrează date importante în browser. Singurele lucruri stocate local sunt răspunsurile unui test în curs (`sessionStorage`, ca o reîncărcare a paginii să nu le piardă; se șterg la trimitere) și mesajul de confirmare afișat după o redirecționare. Totul este protejat cu `try/catch`, deci aplicația funcționează și dacă stocarea este blocată.
 
 ## 3. Comunicarea dintre componente
 
@@ -169,7 +199,7 @@ sequenceDiagram
 | Session fixation / furt cookie | `session.regenerate()` la login; cookie `HttpOnly`, `SameSite=Lax`, `Secure` în producție | `app.js`, `routes/auth.js` | T-A5, T-A7 |
 | Acces neautorizat | `requireAuth`, `requireRole`, verificarea asocierii profesor–materie și a autorului întrebării; rezolvarea altui student răspunde 404 | `middleware/auth.js`, `accessService`, `testService` | T-A6, T-A8, T-Q10, T-Q11, T-T5 |
 | SQL injection | exclusiv interogări parametrizate; valorile de paginare sunt numere validate | `src/db`, toate serviciile | T-Q12 |
-| XSS | conținutul se stochează ca text; API-ul răspunde doar JSON; CSP `default-src 'self'`, `script-src 'self'` prin helmet | `app.js` | T-Q6 |
+| XSS | conținutul se stochează ca text; API-ul răspunde doar JSON; CSP `default-src 'self'`, `script-src 'self'` prin helmet; frontend-ul construiește DOM-ul doar cu `textContent` (`ui.js`) | `app.js`, `public/js/ui.js` | T-Q6, E-9 |
 | CSRF | `SameSite=Lax` + verificarea antetului `Origin` pe cereri care modifică date | `middleware/sameOrigin.js` | T-A9 |
 | Fișiere încărcate | doar `.csv`, max. 2 MB, procesare în memorie, nu se salvează pe disc | `middleware/upload.js`, `csvService` | T-C7 |
 | CSV injection (formule Excel) | celulele care încep cu `= + - @` primesc prefixul `'` la export | `csvService` | T-C10 |

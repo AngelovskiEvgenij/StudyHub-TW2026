@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test nou – StudyHub</title>
+<meta name="description" content="StudyHub – bănci de întrebări, teste și analiză de progres">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/test-nou.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<header class="site-header" id="site-header">
+  <div class="header-inner"><span class="brand">StudyHub</span></div>
+</header>
+<main id="main" tabindex="-1" class="narrow">
+<h1>Test nou</h1>
+<p class="muted">Alege materia, capitolele și numărul de întrebări. Întrebările sunt alese aleatoriu din banca materiei.</p>
+<div class="alert" id="form-alert" tabindex="-1"></div>
+<form id="new-test-form" class="card" novalidate>
+  <div class="field">
+    <label for="subject">Materia</label>
+    <select id="subject" name="subjectId"></select>
+  </div>
+  <fieldset class="field">
+    <legend>Capitole</legend>
+    <span class="hint" id="chapters-hint">Dacă nu bifezi niciun capitol, întrebările se aleg din toate.</span>
+    <div id="chapters" aria-describedby="chapters-hint"></div>
+  </fieldset>
+  <div class="field">
+    <label for="count">Număr de întrebări</label>
+    <input type="number" id="count" name="count" min="1" max="50" value="10" inputmode="numeric" aria-describedby="available">
+    <span class="hint" id="available" aria-live="polite"></span>
+  </div>
+  <button type="submit" class="btn">Începe testul</button>
+</form>
+</main>
+<footer class="site-footer">StudyHub · proiect Tehnologii Web 2026–2027</footer>
+</body>
+</html>

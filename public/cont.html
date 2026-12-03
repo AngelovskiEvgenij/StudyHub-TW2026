@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contul meu – StudyHub</title>
+<meta name="description" content="StudyHub – bănci de întrebări, teste și analiză de progres">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/cont.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<header class="site-header" id="site-header">
+  <div class="header-inner"><span class="brand">StudyHub</span></div>
+</header>
+<main id="main" tabindex="-1" class="narrow">
+<h1>Contul meu</h1>
+<section class="card" aria-labelledby="data-title">
+  <h2 id="data-title">Date de cont</h2>
+  <p><strong>Nume:</strong> <span id="account-name"></span><br>
+     <strong>Email:</strong> <span id="account-email"></span><br>
+     <strong>Rol:</strong> <span id="account-role"></span></p>
+</section>
+<section class="card" aria-labelledby="pw-title">
+  <h2 id="pw-title">Schimbă parola</h2>
+  <div class="alert" id="form-alert" tabindex="-1"></div>
+  <form id="password-form" novalidate>
+    <div class="field"><label for="current">Parola curentă</label><input type="password" id="current" name="currentPassword" autocomplete="current-password" required></div>
+    <div class="field">
+      <label for="new">Parola nouă</label>
+      <input type="password" id="new" name="newPassword" autocomplete="new-password" minlength="8" maxlength="72" aria-describedby="new-hint" required>
+      <span class="hint" id="new-hint">Minimum 8 caractere, cel puțin o literă și o cifră.</span>
+    </div>
+    <div class="field"><label for="confirm">Confirmă parola nouă</label><input type="password" id="confirm" name="confirmPassword" autocomplete="new-password" required></div>
+    <button type="submit" class="btn">Schimbă parola</button>
+  </form>
+</section>
+</main>
+<footer class="site-footer">StudyHub · proiect Tehnologii Web 2026–2027</footer>
+</body>
+</html>

@@ -10,7 +10,9 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "db:init": "node scripts/db-init.js",
-    "test": "jest --runInBand"
+    "test": "jest --runInBand",
+    "test:e2e": "jest --runInBand --config jest.e2e.config.js",
+    "test:all": "npm test && npm run test:e2e"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -28,6 +30,7 @@
   },
   "devDependencies": {
     "jest": "^30.5.2",
+    "playwright": "^1.63.0",
     "supertest": "^7.3.2"
   },
   "jest": {

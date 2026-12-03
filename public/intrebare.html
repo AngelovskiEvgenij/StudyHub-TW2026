@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Întrebare nouă – StudyHub</title>
+<meta name="description" content="StudyHub – bănci de întrebări, teste și analiză de progres">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/intrebare.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<header class="site-header" id="site-header">
+  <div class="header-inner"><span class="brand">StudyHub</span></div>
+</header>
+<main id="main" tabindex="-1" class="narrow">
+<h1 id="page-title">Întrebare nouă</h1>
+<div class="alert" id="form-alert" tabindex="-1"></div>
+<form id="question-form" class="card" novalidate>
+  <div class="field">
+    <label for="chapter">Capitol</label>
+    <select id="chapter" name="chapterId"></select>
+  </div>
+  <div class="field">
+    <label for="text">Textul întrebării</label>
+    <textarea id="text" name="text" maxlength="1000" required aria-describedby="text-hint"></textarea>
+    <span class="hint" id="text-hint">Între 5 și 1000 de caractere.</span>
+  </div>
+  <div class="field">
+    <label for="difficulty">Dificultate</label>
+    <select id="difficulty" name="difficulty">
+      <option value="easy">ușor</option><option value="medium" selected>mediu</option><option value="hard">greu</option>
+    </select>
+  </div>
+  <fieldset class="field" name="options" tabindex="-1" aria-describedby="options-hint">
+    <legend>Variante de răspuns</legend>
+    <span class="hint" id="options-hint">Marcați varianta corectă cu butonul radio din stânga. <span id="options-count"></span></span>
+    <div id="options"></div>
+    <button type="button" class="btn btn-secondary btn-small" id="add-option">+ Adaugă variantă</button>
+  </fieldset>
+  <div class="field">
+    <label for="explanation">Explicație (opțional)</label>
+    <textarea id="explanation" name="explanation" maxlength="1000" aria-describedby="explanation-hint"></textarea>
+    <span class="hint" id="explanation-hint">Apare la feedback, după ce studentul trimite testul.</span>
+  </div>
+  <div class="btn-row">
+    <button type="submit" class="btn">Salvează</button>
+    <a class="btn btn-secondary" id="cancel" href="/intrebari.html">Renunță</a>
+  </div>
+</form>
+</main>
+<footer class="site-footer">StudyHub · proiect Tehnologii Web 2026–2027</footer>
+</body>
+</html>

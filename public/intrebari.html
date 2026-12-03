@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bancă de întrebări – StudyHub</title>
+<meta name="description" content="StudyHub – bănci de întrebări, teste și analiză de progres">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/intrebari.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<header class="site-header" id="site-header">
+  <div class="header-inner"><span class="brand">StudyHub</span></div>
+</header>
+<main id="main" tabindex="-1">
+<div class="page-head">
+  <h1>Bancă de întrebări</h1>
+  <div class="btn-row">
+    <a class="btn" id="new-question" href="/intrebare.html">+ Întrebare nouă</a>
+    <a class="btn btn-secondary" id="import-link" href="/import.html">Import / export CSV</a>
+  </div>
+</div>
+<div id="bank">
+  <div class="toolbar" role="search" aria-label="Filtrează întrebările">
+    <div class="field"><label for="subject">Materia</label><select id="subject"></select></div>
+    <div class="field"><label for="chapter-filter">Capitol</label><select id="chapter-filter"></select></div>
+    <div class="field">
+      <label for="difficulty">Dificultate</label>
+      <select id="difficulty">
+        <option value="">Toate</option><option value="easy">ușor</option><option value="medium">mediu</option><option value="hard">greu</option>
+      </select>
+    </div>
+    <div class="field"><label for="search">Caută în text</label><input type="search" id="search" maxlength="100"></div>
+  </div>
+  <div id="question-list" aria-live="polite"><p class="muted">Se încarcă…</p></div>
+
+  <details class="card">
+    <summary><strong>Capitolele materiei</strong></summary>
+    <ul id="chapter-list"></ul>
+    <form id="chapter-form" class="toolbar" novalidate>
+      <div class="field"><label for="chapter-name">Capitol nou</label><input type="text" id="chapter-name" name="name" maxlength="100" required></div>
+      <button type="submit" class="btn btn-secondary">Adaugă capitolul</button>
+    </form>
+  </details>
+</div>
+</main>
+<footer class="site-footer">StudyHub · proiect Tehnologii Web 2026–2027</footer>
+</body>
+</html>

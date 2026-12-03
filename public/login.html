@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autentificare – StudyHub</title>
+<meta name="description" content="StudyHub – bănci de întrebări, teste și analiză de progres">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/login.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<main id="main" tabindex="-1">
+<div class="auth-wrap">
+  <h1 class="brand">StudyHub</h1>
+  <p class="tagline">Bănci de întrebări, teste și progresul tău, într-un singur loc.</p>
+
+  <section class="card" id="login-panel" aria-labelledby="login-title">
+    <h2 id="login-title">Autentificare</h2>
+    <div class="alert" id="login-alert" tabindex="-1"></div>
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" name="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="login-password">Parolă</label>
+        <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn">Autentifică-te</button>
+    </form>
+    <p class="small">Nu ai cont? <button type="button" class="btn-link" id="show-register">Înregistrează-te</button></p>
+  </section>
+
+  <section class="card" id="register-panel" aria-labelledby="register-title" hidden>
+    <h2 id="register-title">Cont nou de student</h2>
+    <div class="alert" id="register-alert" tabindex="-1"></div>
+    <form id="register-form" novalidate>
+      <div class="field">
+        <label for="reg-name">Nume și prenume</label>
+        <input type="text" id="reg-name" name="fullName" autocomplete="name" maxlength="100" required>
+      </div>
+      <div class="field">
+        <label for="reg-email">Email</label>
+        <input type="email" id="reg-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="reg-password">Parolă</label>
+        <input type="password" id="reg-password" name="password" autocomplete="new-password" minlength="8" maxlength="72" aria-describedby="reg-password-hint" required>
+        <span class="hint" id="reg-password-hint">Minimum 8 caractere, cel puțin o literă și o cifră.</span>
+      </div>
+      <button type="submit" class="btn">Creează contul</button>
+    </form>
+    <p class="small">Ai deja cont? <button type="button" class="btn-link" id="show-login">Autentifică-te</button></p>
+  </section>
+
+  <details class="card demo-accounts">
+    <summary>Conturi de demonstrație (doar local)</summary>
+    <p>Parola pentru toate: <code>Demo12345</code></p>
+    <ul>
+      <li>Student: <code>student@studyhub.test</code></li>
+      <li>Profesor: <code>profesor@studyhub.test</code></li>
+      <li>Administrator: <code>admin@studyhub.test</code></li>
+    </ul>
+  </details>
+</div>
+</main>
+<footer class="site-footer">StudyHub · proiect Tehnologii Web 2026–2027</footer>
+</body>
+</html>

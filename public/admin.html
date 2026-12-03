@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrare – StudyHub</title>
+<meta name="description" content="StudyHub – bănci de întrebări, teste și analiză de progres">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/admin.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<header class="site-header" id="site-header">
+  <div class="header-inner"><span class="brand">StudyHub</span></div>
+</header>
+<main id="main" tabindex="-1">
+<h1>Administrare</h1>
+<div class="tabs" role="tablist" aria-label="Secțiuni administrare">
+  <button type="button" role="tab" id="tab-users" data-tab="users" aria-controls="panel-users" aria-selected="true">Utilizatori</button>
+  <button type="button" role="tab" id="tab-subjects" data-tab="subjects" aria-controls="panel-subjects" aria-selected="false" tabindex="-1">Materii</button>
+  <button type="button" role="tab" id="tab-logs" data-tab="logs" aria-controls="panel-logs" aria-selected="false" tabindex="-1">Jurnal importuri</button>
+</div>
+
+<section id="panel-users" role="tabpanel" aria-labelledby="tab-users">
+  <div class="toolbar" role="search" aria-label="Caută utilizatori">
+    <div class="field"><label for="user-search">Caută după email sau nume</label><input type="search" id="user-search" maxlength="100"></div>
+    <div class="field">
+      <label for="user-role">Rol</label>
+      <select id="user-role"><option value="">Toate</option><option value="student">student</option><option value="teacher">profesor</option><option value="admin">administrator</option></select>
+    </div>
+  </div>
+  <div id="users-list" aria-live="polite"><p class="muted">Se încarcă…</p></div>
+</section>
+
+<section id="panel-subjects" role="tabpanel" aria-labelledby="tab-subjects" hidden>
+  <form id="subject-form" class="card" novalidate>
+    <h2>Materie nouă</h2>
+    <div class="toolbar">
+      <div class="field"><label for="subject-name">Nume</label><input type="text" id="subject-name" name="name" maxlength="100" required></div>
+      <div class="field"><label for="subject-description">Descriere (opțional)</label><input type="text" id="subject-description" name="description" maxlength="500"></div>
+      <button type="submit" class="btn">Adaugă materia</button>
+    </div>
+  </form>
+  <div id="subjects-list"><p class="muted">Se încarcă…</p></div>
+</section>
+
+<section id="panel-logs" role="tabpanel" aria-labelledby="tab-logs" hidden>
+  <div id="logs-list"><p class="muted">Se încarcă…</p></div>
+</section>
+</main>
+<footer class="site-footer">StudyHub · proiect Tehnologii Web 2026–2027</footer>
+</body>
+</html>
